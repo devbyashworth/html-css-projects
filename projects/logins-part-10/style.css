@@ -1,0 +1,213 @@
+/* =========================================
+   01. RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #6d71ca;
+  --color-muted: #747b92;
+  --color-dark: #6165ab;
+  --color-text: #1b1f24;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #ababa8;
+  overflow: hidden;
+  background: #eef0f7;
+  font-family: "Euclid Circular B", "Poppins";
+}
+
+.toggle {
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-content: stretch;
+  width: 680px;
+  height: 460px;
+  border-radius: 20px;
+  background-color: #fefefe;
+  box-shadow:
+    0 10px 30px rgba(40, 55, 75, 0.08),
+    0 30px 70px rgba(40, 55, 75, 0.07);
+}
+
+.card-nav {
+  position: relative;
+  width: 100px;
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-nav .active-bar {
+  position: absolute;
+  top: 33.33%;
+  left: 0;
+  height: 33.33%;
+  transition: 0.4s ease-in-out;
+}
+
+.card:has(#view-signup:checked) .card-nav .active-bar {
+  top: 66.66%;
+}
+
+.card-nav .active-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 6px;
+  height: 60px;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  background: var(--color-primary);
+}
+
+.card-nav img {
+  height: 44px;
+}
+
+.card-nav li {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+}
+
+.card:has(#view-signin:checked) .card-nav .signin,
+.card:has(#view-signup:checked) .card-nav .signup {
+  color: var(--color-dark);
+}
+
+.card-nav label {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.card:has(#view-signin:checked) .card-nav .signin:hover,
+.card:has(#view-signup:checked) .card-nav .signup:hover {
+  opacity: 0.675;
+  color: var(--color-dark);
+}
+
+.card-nav label i {
+  font-size: 20px;
+}
+
+.card-hero {
+  position: relative;
+  flex: 0 0 300px;
+  margin: -30px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(40, 55, 75, 0.22);
+}
+
+.card-hero-bg {
+  position: absolute;
+  inset: -24px 0;
+  background: url("") center / cover no-repeat;
+  transition: translate 0.5s ease-in-out;
+}
+
+.card:has(#view-signup:checked) .card-hero-bg {
+  translate: 0 -24px;
+}
+
+.card-hero-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  transition: 0.5s ease-in-out;
+}
+
+.card:has(#view-signup:checked) .card-hero-inner {
+  top: -100%;
+}
+
+.card-hero-content {
+  opacity: 0;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.card:has(#view-signin:checked) .card-hero-content.signin,
+.card:has(#view-signup:checked) .card-hero-content.signup {
+  opacity: 1;
+}
+
+.card-hero {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 auto;
+  padding: 24px;
+  min-width: 0;
+}
+
+.card-form .forms {
+  position: absolute;
+  height: 200%;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: 0.5s ease-in-out;
+}
+
+.card:has(#view-signup:checked) .card-form .forms {
+  top: -100%;
+}
+
+.card-form .form {
+  height: 460px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0.5;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease-in-out,
+    visibility 0s 0.5s;
+}
+
+.card:has(#view-signin:checked) .card-form form.signin,
+.card:has(#view-signup:checked) .card-form form.signup {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
