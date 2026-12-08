@@ -1,5 +1,5 @@
 /* =========================================
-   01. RESET
+   01. RESET & VARIABLES
 ========================================= */
 
 *,
@@ -12,157 +12,296 @@
 
 :root {
   --color-primary: #6d71ca;
-  --color-muted: #747b92;
-  --color-dark: #6165ab;
-  --color-text: #1b1f24;
+  --color-primary-dark: #565aaf;
+
+  --color-text: #25283a;
+  --color-muted: #85899d;
+
+  --color-background: #eef0f7;
+  --color-surface: #ffffff;
+  --color-border: #e9eaf1;
+
+  --color-success: #249b72;
+  --color-error: #dc5252;
+
+  --shadow: 0 10px 30px rgb(40 55 75 / 8%), 0 30px 70px rgb(40 55 75 / 7%);
+
+  font-family: "Poppins", sans-serif;
+  color-scheme: light;
 }
 
 body {
-  width: 100vw;
-  height: 100vh;
+  min-width: 320px;
+  min-height: 100vh;
+
   display: grid;
   place-items: center;
-  color: #ababa8;
-  overflow: hidden;
-  background: #eef0f7;
-  font-family: "Euclid Circular B", "Poppins";
+
+  padding: 24px;
+
+  color: var(--color-text);
+  background: var(--color-background);
+
+  font-family: "Poppins", sans-serif;
 }
 
+/* =========================================
+   02. PAGE
+========================================= */
+
+.page {
+  width: 100%;
+  min-height: calc(100vh - 48px);
+
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================
+   03. CARD
+========================================= */
+
+.card {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 88px 300px minmax(0, 1fr);
+
+  width: min(100%, 960px);
+  height: 600px;
+
+  background: var(--color-surface);
+
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+/* =========================================
+   04. RADIO CONTROLS
+========================================= */
+
 .toggle {
-  opacity: 0;
   position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
   pointer-events: none;
 }
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  display: flex;
-  align-content: stretch;
-  width: 680px;
-  height: 460px;
-  border-radius: 20px;
-  background-color: #fefefe;
-  box-shadow:
-    0 10px 30px rgba(40, 55, 75, 0.08),
-    0 30px 70px rgba(40, 55, 75, 0.07);
-}
+/* =========================================
+   05. NAVIGATION
+========================================= */
 
 .card-nav {
   position: relative;
-  width: 100px;
+  z-index: 2;
+
   display: flex;
-  align-self: stretch;
   flex-direction: column;
-  justify-content: center;
+
+  background: var(--color-surface);
 }
 
-.card-nav .active-bar {
-  position: absolute;
-  top: 33.33%;
-  left: 0;
-  height: 33.33%;
-  transition: 0.4s ease-in-out;
-}
+.card-nav ul {
+  display: flex;
+  flex-direction: column;
 
-.card:has(#view-signup:checked) .card-nav .active-bar {
-  top: 66.66%;
-}
+  width: 100%;
+  height: 100%;
 
-.card-nav .active-bar::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  width: 6px;
-  height: 60px;
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-  background: var(--color-primary);
-}
-
-.card-nav img {
-  height: 44px;
+  list-style: none;
 }
 
 .card-nav li {
-  flex: 1 1 auto;
+  flex: 1;
+
   display: grid;
   place-items: center;
 }
 
-.card:has(#view-signin:checked) .card-nav .signin,
-.card:has(#view-signup:checked) .card-nav .signup {
-  color: var(--color-dark);
+.card-nav .logo {
+  flex: 0 0 90px;
 }
 
-.card-nav label {
+.logo a {
+  text-decoration: none;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 13px;
+
+  color: white;
+  background: var(--color-primary);
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nav-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
+
+  gap: 8px;
+
+  color: var(--color-muted);
+
   cursor: pointer;
-  font-size: 13px;
-  transition: 0.3s;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
 }
 
-.card:has(#view-signin:checked) .card-nav .signin:hover,
-.card:has(#view-signup:checked) .card-nav .signup:hover {
-  opacity: 0.675;
-  color: var(--color-dark);
+.nav-label i {
+  font-size: 23px;
 }
 
-.card-nav label i {
-  font-size: 20px;
+.nav-label:hover {
+  color: var(--color-primary);
 }
+
+.card:has(#view-signin:checked) .nav-label.signin,
+.card:has(#view-signup:checked) .nav-label.signup {
+  color: var(--color-primary-dark);
+}
+
+/* Active indicator */
+
+.active-bar {
+  position: absolute;
+
+  top: 30%;
+  left: 0;
+
+  width: 4px;
+  height: 40%;
+
+  border-radius: 0 8px 8px 0;
+
+  background: var(--color-primary);
+
+  transition: top 0.4s ease;
+}
+
+.card:has(#view-signup:checked) .active-bar {
+  top: 70%;
+}
+
+/* =========================================
+   06. HERO SECTION
+========================================= */
 
 .card-hero {
   position: relative;
-  flex: 0 0 300px;
-  margin: -30px 0;
+  z-index: 1;
+
+  height: 100%;
+
   overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 18px 45px rgba(40, 55, 75, 0.22);
+
+  color: white;
+
+  background: #373b79;
 }
+
+/* Background */
 
 .card-hero-bg {
   position: absolute;
-  inset: -24px 0;
-  background: url("") center / cover no-repeat;
-  transition: translate 0.5s ease-in-out;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgb(163 158 255 / 55%), transparent 38%),
+    radial-gradient(circle at 85% 80%, rgb(111 92 205 / 65%), transparent 42%),
+    linear-gradient(145deg, #5258a7, #292d61 75%);
+
+  transition: transform 0.6s ease;
 }
 
 .card:has(#view-signup:checked) .card-hero-bg {
-  translate: 0 -24px;
+  transform: scale(1.12) translateY(-10px);
 }
+
+/* Decorative circles */
+
+.card-hero-bg::before,
+.card-hero-bg::after {
+  content: "";
+
+  position: absolute;
+
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+}
+
+.card-hero-bg::before {
+  width: 280px;
+  height: 280px;
+
+  top: -90px;
+  right: -120px;
+}
+
+.card-hero-bg::after {
+  width: 200px;
+  height: 200px;
+
+  bottom: -90px;
+  left: -90px;
+}
+
+/* Hero content container */
 
 .card-hero-inner {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  transition: 0.5s ease-in-out;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 200%;
+
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .card:has(#view-signup:checked) .card-hero-inner {
-  top: -100%;
+  transform: translateY(-50%);
 }
 
+/* Hero panels */
+
 .card-hero-content {
-  opacity: 0;
-  height: 520px;
+  flex: 0 0 50%;
+  min-height: 0;
+
   display: flex;
-  align-items: center;
   flex-direction: column;
   justify-content: center;
-  transition: opacity 0.5s ease-in-out;
+  align-items: flex-start;
+
+  padding: 40px;
+
+  opacity: 0;
+
+  transition: opacity 0.4s ease;
 }
 
 .card:has(#view-signin:checked) .card-hero-content.signin,
@@ -170,44 +309,502 @@ ul {
   opacity: 1;
 }
 
-.card-hero {
+.hero-icon {
+  display: grid;
+  place-items: center;
+
+  width: 54px;
+  height: 54px;
+
+  margin-bottom: 35px;
+
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 16px;
+
+  background: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(8px);
+}
+
+.hero-icon i {
+  font-size: 27px;
+}
+
+.eyebrow,
+.form-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.eyebrow {
+  color: rgb(255 255 255 / 70%);
+  margin-bottom: 14px;
+}
+
+.card-hero h1 {
+  margin-bottom: 16px;
+
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.card-hero p {
+  max-width: 260px;
+
+  color: rgb(255 255 255 / 75%);
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hero-footer {
+  margin-top: 55px;
+  padding-top: 18px;
+
+  width: 100%;
+
+  border-top: 1px solid rgb(255 255 255 / 20%);
+
+  color: rgb(255 255 255 / 65%);
+
+  font-size: 11px;
+}
+
+/* =========================================
+   07. FORM SECTION
+========================================= */
+
+.card-form {
   position: relative;
-  overflow: hidden;
-  flex: 1 1 auto;
-  padding: 24px;
+
   min-width: 0;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: var(--color-surface);
 }
 
-.card-form .forms {
+.forms {
   position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
   height: 200%;
-  top: 0;
-  left: 0;
-  right: 0;
-  transition: 0.5s ease-in-out;
+
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.card:has(#view-signup:checked) .card-form .forms {
-  top: -100%;
+.card:has(#view-signup:checked) .forms {
+  transform: translateY(-50%);
 }
 
-.card-form .form {
-  height: 460px;
-  padding: 24px;
+/* =========================================
+   08. AUTHENTICATION FORMS
+========================================= */
+
+.auth-form {
+  flex: 0 0 50%;
+
+  min-height: 0;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
-  opacity: 0.5;
+
+  gap: 15px;
+
+  padding: 36px 38px;
+
+  opacity: 0;
   visibility: hidden;
+
   transition:
-    opacity 0.5s ease-in-out,
-    visibility 0s 0.5s;
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
 }
 
-.card:has(#view-signin:checked) .card-form form.signin,
-.card:has(#view-signup:checked) .card-form form.signup {
+.card:has(#view-signin:checked) .auth-form.signin,
+.card:has(#view-signup:checked) .auth-form.signup {
   opacity: 1;
   visibility: visible;
+
   transition-delay: 0s;
+}
+
+/* Heading */
+
+.form-heading {
+  margin-bottom: 8px;
+}
+
+.form-eyebrow {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--color-primary);
+}
+
+.form-heading h2 {
+  margin-bottom: 7px;
+
+  color: var(--color-text);
+
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.form-heading p {
+  color: var(--color-muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   09. INPUT FIELDS
+========================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group > label {
+  color: var(--color-text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  height: 46px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  background: #fafaff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--color-primary);
+
+  box-shadow: 0 0 0 3px rgb(109 113 202 / 10%);
+}
+
+.input-wrapper > i {
+  flex-shrink: 0;
+
+  margin-left: 13px;
+
+  color: var(--color-muted);
+  font-size: 17px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0 12px;
+
+  border: 0;
+  outline: none;
+
+  color: var(--color-text);
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.input-wrapper input::placeholder {
+  color: #a5a8b7;
+}
+
+/* Password visibility */
+
+.password-toggle {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 100%;
+
+  flex-shrink: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--color-muted);
+
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--color-primary);
+}
+
+.password-toggle i {
+  font-size: 18px;
+}
+
+.field-hint {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+/* =========================================
+   10. FORM OPTIONS
+========================================= */
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 8px;
+
+  margin: 1px 0 3px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.text-link,
+.terms a {
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.text-link {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.text-link:hover,
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   11. SUBMIT BUTTON
+========================================= */
+
+.submit-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 47px;
+
+  gap: 10px;
+
+  border: 0;
+  border-radius: 9px;
+
+  color: white;
+  background: var(--color-primary);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 6px 18px rgb(109 113 202 / 25%);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn i {
+  font-size: 17px;
+}
+
+/* =========================================
+   12. FORM FOOTER
+========================================= */
+
+.form-message {
+  min-height: 0;
+
+  color: var(--color-success);
+
+  font-size: 10px;
+  text-align: center;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.error {
+  color: var(--color-error);
+}
+
+.form-switch {
+  color: var(--color-muted);
+
+  font-size: 10px;
+  text-align: center;
+}
+
+.form-switch label {
+  color: var(--color-primary-dark);
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.form-switch label:hover {
+  text-decoration: underline;
+}
+
+.terms {
+  color: var(--color-muted);
+
+  font-size: 9px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.terms-checkbox {
+  align-items: flex-start;
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+  .card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    width: min(100%, 620px);
+  }
+
+  .card-hero {
+    display: none;
+  }
+
+  .auth-form {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 12px;
+  }
+
+  .page {
+    min-height: calc(100vh - 24px);
+  }
+
+  .card {
+    width: 100%;
+    height: auto;
+    min-height: 650px;
+
+    grid-template-columns: 60px minmax(0, 1fr);
+
+    border-radius: 18px;
+  }
+
+  .card-nav .logo {
+    flex-basis: 80px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+
+    font-size: 18px;
+  }
+
+  .nav-label {
+    font-size: 9px;
+  }
+
+  .nav-label i {
+    font-size: 20px;
+  }
+
+  .auth-form {
+    padding: 28px 18px;
+    gap: 14px;
+  }
+
+  .form-heading h2 {
+    font-size: 24px;
+  }
+
+  .form-heading p {
+    font-size: 10px;
+  }
+
+  .form-options {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   14. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
