@@ -1,3 +1,18 @@
+/* ========================================
+   RESET & VARIABLES
+======================================== */
+
+:root {
+  --background: #f6f5f2;
+  --foreground: #1b1f24;
+  --muted: #777b80;
+  --accent: #c7a77b;
+  --font: "Poppins", sans-serif;
+
+  --container: 1200px;
+  --transition: 250ms ease;
+}
+
 *,
 *::before,
 *::after {
@@ -6,92 +21,245 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
 body {
-  color: #1b1f24;
-  background: #f6f5f2;
-  font-family: "Euclid Circular B", "Poppins", sans-serif;
+  min-height: 100vh;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
-  cursor: pointer;
   text-decoration: none;
 }
 
-nav {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 24px;
-  padding: 24px;
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navbar {
+  width: 100%;
+  max-width: var(--container);
   margin: 0 auto;
-  max-width: 1200px;
+
+  padding: 24px;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
 }
 
 .logo {
-  font-size: 20px;
+  width: fit-content;
+  font-size: 22px;
   font-weight: 600;
+  letter-spacing: -1px;
 }
 
-nav ul {
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
   display: flex;
+  align-items: center;
   gap: 32px;
-  font-size: 15px;
+
   list-style: none;
+  font-size: 14px;
 }
 
-nav ul a {
-  opacity: 0.7;
-  transition: opacity 0.2s;
+.nav-links a {
+  opacity: 0.65;
+  transition: opacity var(--transition);
 }
 
-nav ul a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
   opacity: 1;
 }
 
 .cta {
-  color: #f5f6f2;
-  font-size: 14px;
   justify-self: end;
-  padding: 10px 18px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 11px 20px;
+
+  color: var(--background);
+  background: var(--foreground);
+
   border-radius: 999px;
-  background: #1b1f24;
-}
 
-header {
-  margin: 0 auto;
-  max-width: 720px;
-  text-align: center;
-  padding: 128px 24px 96px;
-}
-
-h1 {
-  margin: 0 0 16px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-size: clamp(40px, 7vw, 80px);
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
 
-header p {
-  margin: 0;
-  opacity: 0.6;
+.cta:hover {
+  background: #343a40;
+  transform: translateY(-2px);
+}
+
+.cta i {
+  font-size: 16px;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+  width: 100%;
+  max-width: 760px;
+
+  margin: 0 auto;
+
+  padding: clamp(100px, 15vw, 160px) 24px 100px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 24px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin-bottom: 24px;
+
+  font-size: clamp(44px, 8vw, 88px);
+  font-weight: 500;
+
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.hero p {
+  max-width: 540px;
+
+  margin: 0 auto;
+
+  color: var(--muted);
+
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.8;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 36px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: gap var(--transition);
+}
+
+.hero-link:hover {
+  gap: 18px;
+}
+
+.hero-link i {
   font-size: 18px;
 }
 
-.morph img {
+/* ========================================
+   MORPH IMAGE
+======================================== */
+
+.morph {
+  position: relative;
+
   width: 100%;
   height: 75vh;
-  display: block;
-  object-fit: cover;
-  clip-path: inset(0 0 round 0);
+  min-height: 420px;
+  max-height: 850px;
+
+  overflow: hidden;
+  background: #d8d8d8;
 }
+
+.morph img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  clip-path: inset(0 round 0);
+}
+
+.image-caption {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+  left: 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: white;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  text-shadow: 0 1px 8px rgb(0 0 0 / 40%);
+  pointer-events: none;
+}
+
+/* Scroll-driven animation */
 
 @supports (animation-timeline: view()) {
   .morph img {
-    animation-range: contain;
+    animation: morph 1ms linear both;
     animation-timeline: view();
-    animation: morph linear both;
+    animation-range: entry 0% entry 100%;
   }
 }
 
@@ -99,42 +267,442 @@ header p {
   from {
     clip-path: inset(12% 7.5% round 32px);
   }
+
   to {
     clip-path: inset(0 0 round 0);
   }
 }
 
+/* ========================================
+   CONTENT
+======================================== */
+
 .content {
+  max-width: 680px;
+
   margin: 0 auto;
-  max-width: 640px;
-  padding: 120px 24px 50vh;
+
+  padding: 140px 24px 180px;
 }
 
 .content h2 {
-  font-size: 32px;
-  margin: 0 0 16px;
+  margin-bottom: 20px;
+
+  font-size: clamp(32px, 5vw, 48px);
   font-weight: 500;
+
+  line-height: 1.1;
+  letter-spacing: -2px;
 }
 
 .content p {
-  margin: 0;
-  opacity: 0.7;
-  font-size: 18px;
-  line-height: 1.6;
+  color: var(--muted);
+
+  font-size: 16px;
+  line-height: 1.9;
 }
 
-@media screen and (width <= 640px) {
-  nav {
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 30px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: gap var(--transition);
+}
+
+.text-link:hover {
+  gap: 16px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  padding: 50px 24px;
+
+  border-top: 1px solid rgb(27 31 36 / 10%);
+
+  text-align: center;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.copyright {
+  margin-top: 12px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .navbar {
     grid-template-columns: 1fr auto;
+    padding: 20px;
   }
 
-  nav ul {
+  .nav-links {
     display: none;
   }
 
-  @keyframes morph {
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 80px;
+  }
+
+  .morph {
+    height: 65vh;
+    min-height: 350px;
+  }
+
+  .content {
+    padding-top: 100px;
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 18px 16px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .cta {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 100px 20px 70px;
+  }
+
+  .morph {
+    height: 60vh;
+    min-height: 320px;
+  }
+
+  .image-caption {
+    right: 18px;
+    bottom: 20px;
+    left: 18px;
+
+    font-size: 8px;
+  }
+
+  .content {
+    padding: 90px 22px 110px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .morph img {
+    clip-path: none;
+  }
+}
+
+/* ========================================
+   PREMIUM ANIMATIONS
+======================================== */
+
+/* 1. NAVBAR ENTRANCE */
+
+.navbar {
+  animation: navReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes navReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. HERO ANIMATIONS */
+
+.hero .eyebrow {
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.hero h1 {
+  animation: fadeUp 1s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero p {
+  animation: fadeUp 0.9s 0.5s ease both;
+}
+
+.hero-link {
+  animation: fadeUp 0.9s 0.7s ease both;
+}
+
+/* Shared entrance animation */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3. HERO HEADING TEXT REVEAL */
+
+.hero h1 {
+  overflow: hidden;
+}
+
+.hero h1 span {
+  animation: textReveal 1s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 4. BUTTON HOVER ANIMATIONS */
+
+.cta,
+.hero-link,
+.text-link {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.35s ease,
+    background 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+}
+
+.cta i,
+.hero-link i,
+.text-link i {
+  display: inline-block;
+  transition: transform 0.35s ease;
+}
+
+.cta:hover i,
+.text-link:hover i {
+  transform: translate(3px, -3px);
+}
+
+.hero-link:hover i {
+  transform: translateY(5px);
+}
+
+/* 5. IMAGE MORPH + ZOOM */
+
+.morph {
+  isolation: isolate;
+}
+
+.morph img {
+  transform: scale(1.12);
+  will-change: transform, clip-path;
+}
+
+@supports (animation-timeline: view()) {
+  .morph img {
+    animation: morphImage linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@keyframes morphImage {
+  from {
+    clip-path: inset(12% 7.5% round 32px);
+    transform: scale(1.12);
+  }
+
+  to {
+    clip-path: inset(0 0 round 0);
+    transform: scale(1);
+  }
+}
+
+/* 6. IMAGE CAPTION REVEAL */
+
+.image-caption {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@supports (animation-timeline: view()) {
+  .image-caption {
+    animation: captionReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 45% entry 85%;
+  }
+}
+
+@keyframes captionReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 7. SCROLL REVEAL CONTENT */
+
+.content .eyebrow,
+.content h2,
+.content p,
+.content .text-link {
+  opacity: 1;
+  transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  .content .eyebrow,
+  .content h2,
+  .content p,
+  .content .text-link {
+    animation: sectionReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  .content h2 {
+    animation-range: entry 5% entry 50%;
+  }
+
+  .content p {
+    animation-range: entry 10% entry 55%;
+  }
+
+  .content .text-link {
+    animation-range: entry 15% entry 60%;
+  }
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 8. FOOTER ENTRANCE */
+
+@supports (animation-timeline: view()) {
+  footer > * {
+    animation: footerReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+}
+
+@keyframes footerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 9. RESPONSIVE ANIMATION ADJUSTMENTS */
+
+@media (max-width: 768px) {
+  .morph img {
+    transform: scale(1.08);
+  }
+
+  @keyframes morphImage {
     from {
       clip-path: inset(12% 16px round 24px);
+      transform: scale(1.08);
     }
+
+    to {
+      clip-path: inset(0 round 0);
+      transform: scale(1);
+    }
+  }
+}
+
+/* 10. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .hero .eyebrow,
+  .hero h1,
+  .hero h1 span,
+  .hero p,
+  .hero-link,
+  .image-caption,
+  .content *,
+  footer > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .morph img {
+    animation: none !important;
+    clip-path: none;
+    transform: none;
   }
 }

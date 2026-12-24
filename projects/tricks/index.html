@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tricks</title>
+
+    <meta
+      name="description"
+      content="Discover unforgettable mountain adventures with Summit. Explore guided trips, breathtaking destinations, and expert travel guides."
+    />
+
+    <meta name="theme-color" content="#f6f5f2" />
+
+    <title>Summit — Find Your Next Peak</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,30 +34,89 @@
     <!-- JavaScript -->
     <script src="script.js" defer></script>
   </head>
+
   <body>
-    <nav>
-      <a href="#" class="logo">Summit</a>
-      <ul>
-        <li><a href="#">Trips</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Guides</a></li>
-        <li><a href="#">Journal</a></li>
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#" class="logo" aria-label="Summit home">
+        Summit<span>.</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#trips">Trips</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#journal">Journal</a></li>
       </ul>
-      <a href="" class="cta">Book now</a>
+
+      <a href="#trips" class="cta">
+        Book your trip
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </a>
     </nav>
-    <header>
-      <h1>Find your next peak</h1>
-      <p>Guided mountain ....</p>
-    </header>
-    <section class="morph">
-      <img src="./road.jpg" alt="Road with mountain range a side" />
-    </section>
-    <section class="content">
-      <h2>Keep Scrolling</h2>
-      <p>
-        The image above ... grows to fill the full width as it scrolls into
-        view. It's driven entirely by a CSS scroll timeline.
-      </p>
-    </section>
+
+    <main>
+      <!-- Hero -->
+      <header class="hero" id="about">
+        <span class="eyebrow">ADVENTURE STARTS HERE</span>
+
+        <h1>
+          Find your
+          <span>next peak.</span>
+        </h1>
+
+        <p>
+          Discover extraordinary places, explore breathtaking landscapes, and
+          experience the mountains with people who know them best.
+        </p>
+
+        <a href="#trips" class="hero-link">
+          Explore adventures
+          <i class="ph ph-arrow-down" aria-hidden="true"></i>
+        </a>
+      </header>
+
+      <!-- Animated Image -->
+      <section class="morph" id="trips" aria-label="Mountain adventure">
+        <img
+          src="./road.jpg"
+          alt="A winding mountain road surrounded by dramatic mountain scenery"
+          fetchpriority="high"
+          decoding="async"
+        />
+
+        <div class="image-caption">
+          <span>THE GREAT OUTDOORS</span>
+          <span>01 / EXPLORE</span>
+        </div>
+      </section>
+
+      <!-- Content -->
+      <section class="content" id="guides">
+        <span class="eyebrow">THE JOURNEY MATTERS</span>
+
+        <h2>Keep exploring.</h2>
+
+        <p>
+          Adventure is more than reaching the summit. It is about the journey,
+          the unexpected discoveries, and the experiences that stay with you
+          long after you return home.
+        </p>
+
+        <a href="#journal" class="text-link">
+          Discover our stories
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <!-- Footer -->
+      <footer id="journal">
+        <a href="#" class="logo">Summit<span>.</span></a>
+        <p>Find your next peak. Make every journey count.</p>
+        <span class="copyright">
+          &copy; <span id="year">2026</span> Summit. All rights reserved.
+        </span>
+      </footer>
+    </main>
   </body>
 </html>
